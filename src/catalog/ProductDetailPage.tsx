@@ -1,4 +1,5 @@
 import { Link, useLoaderData, useLocation, useNavigate } from 'react-router'
+import AddToCartForm from '../cart/AddToCartForm'
 import { formatPrice } from '../shared/format'
 import styles from './ProductDetailPage.module.css'
 import ProductSpecs from './ProductSpecs'
@@ -32,6 +33,7 @@ export default function ProductDetailPage() {
         <div>
           <h1 className={styles.title}>{name}</h1>
           <p className={styles.price}>{formatPrice(product.price)}</p>
+          <AddToCartForm key={product.id} product={product} />
           <ProductSpecs product={product} />
         </div>
       </article>
