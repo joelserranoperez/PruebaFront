@@ -1,6 +1,8 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
-import { fetchProducts } from '../catalog/api'
+import { fetchProduct, fetchProducts } from '../catalog/api'
+import ProductDetailPage from '../catalog/ProductDetailPage'
 import ProductListPage from '../catalog/ProductListPage'
+import type { ProductDetail } from '../catalog/types'
 import Layout from './Layout'
 import NotFoundPage from './NotFoundPage'
 import PageLoading from './PageLoading'
@@ -18,6 +20,14 @@ export const routes: RouteObject[] = [
         shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
           currentUrl.search === nextUrl.search && defaultShouldRevalidate,
         element: <ProductListPage />,
+        hydrateFallbackElement: <PageLoading />,
+        errorElement: <RouteError />,
+      },
+      {
+        path: 'product/:id',
+        loader: ({ params, request }) => fetchProduct(params.id!, request.signal),
+        handle: { crumb: (product: ProductDetail) => `${product.brand} ${product.model}` },
+        element: <ProductDetailPage />,
         hydrateFallbackElement: <PageLoading />,
         errorElement: <RouteError />,
       },

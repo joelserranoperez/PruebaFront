@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Breadcrumbs from './Breadcrumbs'
 import styles from './Header.module.css'
 
 export default function Header() {
@@ -8,6 +9,7 @@ export default function Header() {
         <Link to="/" className={styles.brand}>
           Móviles
         </Link>
+        <Breadcrumbs />
       </div>
     </header>
   )
