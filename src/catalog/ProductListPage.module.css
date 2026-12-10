@@ -28,3 +28,12 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+.count {
+  margin: var(--space-3) 0;
+  color: var(--color-muted);
+}
+
+.empty {
+  margin: var(--space-4) 0;
+}

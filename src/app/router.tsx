@@ -14,6 +14,9 @@ export const routes: RouteObject[] = [
       {
         index: true,
         loader: ({ request }) => fetchProducts(request.signal),
+        // Typing in the search box only changes ?q=, and the list is already loaded.
+        shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
+          currentUrl.search === nextUrl.search && defaultShouldRevalidate,
         element: <ProductListPage />,
         hydrateFallbackElement: <PageLoading />,
         errorElement: <RouteError />,

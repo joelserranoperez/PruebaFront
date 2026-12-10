@@ -62,3 +62,34 @@ describe('listado de productos', () => {
     expect(await screen.findByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
   })
 })
+
+describe('búsqueda', () => {
+  it('filtra mientras se escribe y guarda la búsqueda en la URL', async () => {
+    mockApi({ '/product': products })
+    const { router, user } = renderApp()
+
+    await user.type(await screen.findByRole('searchbox', { name: 'Buscar por marca o modelo' }), 'iconia')
+
+    expect(within(screen.getByRole('list', { name: 'Productos' })).getAllByRole('link')).toHaveLength(1)
+    expect(screen.getByRole('status')).toHaveTextContent('1 resultado')
+    expect(router.state.location.search).toBe('?q=iconia')
+  })
+
+  it('restaura la búsqueda desde la URL', async () => {
+    mockApi({ '/product': products })
+    renderApp('/?q=alcatel')
+
+    const list = await screen.findByRole('list', { name: 'Productos' })
+    expect(within(list).getAllByRole('link')).toHaveLength(1)
+    expect(within(list).getByRole('link', { name: /Flash \(2017\)/ })).toBeInTheDocument()
+    expect(screen.getByRole('searchbox')).toHaveValue('alcatel')
+  })
+
+  it('avisa cuando nada coincide', async () => {
+    mockApi({ '/product': products })
+    renderApp('/?q=nokia')
+
+    expect(await screen.findByText('No hay móviles que coincidan con «nokia».')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('0 resultados')
+  })
+})
