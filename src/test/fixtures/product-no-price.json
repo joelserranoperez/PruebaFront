@@ -1,0 +1,35 @@
+{
+  "id": "pMZMhe_ZaAPZoaCCtlDrg",
+  "brand": "Acer",
+  "model": "Liquid Jade 2",
+  "price": "",
+  "imgUrl": "https://itx-frontend-test.onrender.com/images/pMZMhe_ZaAPZoaCCtlDrg.jpg",
+  "cpu": "Hexa-core (4x1.4 GHz Cortex-A53 & 2x1.8 GHz Cortex-A57)",
+  "ram": "3 GB RAM",
+  "os": "Android 6.0 (Marshmallow)",
+  "displayResolution": "5.5 inches",
+  "displaySize": "1080 x 1920 pixels (~401 ppi pixel density)",
+  "battery": "",
+  "primaryCamera": [
+    "21 MP",
+    "autofocus",
+    "dual-LED flash"
+  ],
+  "secondaryCmera": "8 MP",
+  "dimentions": "-",
+  "weight": "",
+  "options": {
+    "colors": [
+      {
+        "code": 1000,
+        "name": "Black"
+      }
+    ],
+    "storages": [
+      {
+        "code": 2000,
+        "name": "32 GB"
+      }
+    ]
+  }
+}
