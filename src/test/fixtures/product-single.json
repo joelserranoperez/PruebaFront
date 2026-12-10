@@ -1,0 +1,38 @@
+{
+  "id": "urpRcsTH4SuKPcGrzy-pa",
+  "brand": "Acer",
+  "model": "Liquid E3 Duo Plus",
+  "price": "240",
+  "imgUrl": "https://itx-frontend-test.onrender.com/images/urpRcsTH4SuKPcGrzy-pa.jpg",
+  "cpu": "Quad-core 1.2 GHz Cortex-A7",
+  "ram": "2 GB RAM",
+  "os": "Android 4.2.2 (Jelly Bean)",
+  "displayResolution": "4.7 inches (~64.0% screen-to-body ratio)",
+  "displaySize": "720 x 1280 pixels (~312 ppi pixel density)",
+  "battery": "Non-removable Li-Ion battery",
+  "primaryCamera": [
+    "13 MP",
+    "autofocus",
+    "LED flash"
+  ],
+  "secondaryCmera": [
+    "2 MP",
+    "LED flash"
+  ],
+  "dimentions": "138 x 69 x 8.9 mm (5.43 x 2.72 x 0.35 in)",
+  "weight": "",
+  "options": {
+    "colors": [
+      {
+        "code": 1000,
+        "name": "Black"
+      }
+    ],
+    "storages": [
+      {
+        "code": 2000,
+        "name": "16 GB"
+      }
+    ]
+  }
+}
